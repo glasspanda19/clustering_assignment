@@ -59,7 +59,6 @@ kmeans.fit(X_train_scaled)
 
 counts = pd.Series(kmeans.labels_).value_counts().sort_index()
 counts.index.name = "cluster"
-print(counts.rename("count").to_string())
 
 centers = pd.DataFrame(
     scaler.inverse_transform(kmeans.cluster_centers_),
@@ -75,6 +74,10 @@ CLUSTER_DECISIONS = {
     2: {"segment": "Frequent visitors", "credit": False},
     3: {"segment": "Class spenders", "credit": False},
 }
+decisions = pd.DataFrame.from_dict(CLUSTER_DECISIONS, orient="index")
+decisions.index.name = "cluster"
+decisions.insert(0, "count", counts)
+print(decisions.to_string())
 
 
 def assign_member(
